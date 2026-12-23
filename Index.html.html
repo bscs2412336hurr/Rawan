@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rawaan — Smart Density-Adaptive Signal Retrofit</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090e1a;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .glow-green { box-shadow: 0 0 16px rgba(16,185,129,0.75); }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-color: #0f172a;
+      border-radius: 0.75rem;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #090e1a;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(16,185,129,0.65);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #090e1a;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- STICKY NAVIGATION -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-900">
+          <span class="h-3.5 w-3.5 animate-pulse rounded-full bg-emerald-400 glow-green"></span>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base font-black tracking-tight text-white sm:text-lg">RAWAAN</span>
+          <span class="block text-[9px] font-bold uppercase tracking-widest text-emerald-400">Karachi Smart Signals</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#simulation" class="transition hover:text-emerald-400">Live Demo</a>
+        <a href="#calculator" class="transition hover:text-emerald-400">Financials</a>
+        <a href="#solution" class="transition hover:text-emerald-400">Comparison</a>
+        <a href="#bmc" class="transition hover:text-emerald-400">BMC</a>
+        <a href="#evidence" class="transition hover:text-emerald-400">Sources &amp; SDGs</a>
+        <a href="#roadmap" class="transition hover:text-emerald-400">Roadmap</a>
+      </nav>
+
+      <button onclick="openPilotModal()" class="rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:px-4 sm:text-sm">
+        Request Pilot
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="top" class="grid-bg relative overflow-hidden border-b border-slate-800/80 py-14 sm:py-24">
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-10 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl text-center">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-[11px] font-semibold text-emerald-300 sm:text-xs">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          SZABIST CSC3111 Entrepreneurship • Mentor: Sir Adeel Karim
+        </div>
+
+        <h1 class="text-3xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          Rawaan:
+          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">Smart Density-Adaptive Signal Retrofit</span>
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">
+          Delivering a <strong class="text-white">95% cost reduction</strong> (PKR 350,000 vs Rs 7.5M imported signals) and a <strong class="text-emerald-300">30–45% wait time reduction</strong> — plug-and-play AI cameras with no road digging, no pole replacement, and offline edge reliability.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <a href="#simulation" class="w-full rounded-xl bg-emerald-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-400 sm:w-auto">
+            Launch Live Simulation
+          </a>
+          <button onclick="openPilotModal()" class="w-full rounded-xl border border-amber-500/40 bg-amber-500/10 px-7 py-3.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20 sm:w-auto">
+            Request a Pilot
+          </button>
+        </div>
+
+        <!-- Key Stats Banner -->
+        <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
+            <p class="text-2xl font-black text-emerald-400 sm:text-3xl">95%</p>
+            <p class="mt-1 text-xs font-semibold text-slate-300">Cost Reduction</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
+            <p class="text-lg font-black text-white sm:text-2xl">PKR 350,000</p>
+            <p class="mt-1 text-xs font-semibold text-amber-300">vs Rs 7.5M Import</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
+            <p class="text-2xl font-black text-amber-400 sm:text-3xl">30–45%</p>
+            <p class="mt-1 text-xs font-semibold text-slate-300">Wait Time Reduction</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
+            <p class="text-2xl font-black text-emerald-300 sm:text-3xl">54%</p>
+            <p class="mt-1 text-xs font-semibold text-slate-300">Gross Margin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE SPLIT-SCREEN TRAFFIC SIMULATION -->
+  <section id="simulation" class="border-b border-slate-800/80 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Interactive Proof-of-Concept</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Static Timer vs. Rawaan AI Edge-Compute
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-400">
+            Test a <strong class="text-slate-200">Rush Hour Surge</strong> on the main arterial road or trigger <strong class="text-slate-200">Ambulance EVP</strong> to watch Rawaan execute <strong class="text-emerald-300">Priority Arbitration</strong> with a <strong class="text-amber-300">2-second All-Red clearance</strong> window before opening the emergency lane.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="simPlayBtn" onclick="toggleSim()" class="rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400">
+            Pause
+          </button>
+          <button onclick="triggerRushHour()" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500/25">
+            Rush Hour Surge
+          </button>
+          <button onclick="dispatchAmbulance()" class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-2.5 text-xs font-bold text-rose-300 transition hover:bg-rose-500/25">
+            Ambulance EVP
+          </button>
+          <button onclick="resetSim()" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Canvas Container -->
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <!-- Legacy Static Timer -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5 sm:p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-rose-300 sm:text-base">Static Timer</h3>
+              <p class="text-[11px] text-slate-400">Fixed 7s blind alternating cycle</p>
+            </div>
+            <div class="flex gap-3 text-right">
+              <div>
+                <p class="text-[9px] font-bold uppercase text-slate-500">Queue</p>
+                <p id="fixedQueue" class="text-sm font-extrabold text-amber-400">0</p>
+              </div>
+              <div>
+                <p class="text-[9px] font-bold uppercase text-slate-500">Avg Wait</p>
+                <p id="fixedWait" class="text-sm font-extrabold text-rose-400">0.0s</p>
+              </div>
+              <div>
+                <p class="text-[9px] font-bold uppercase text-slate-500">Cleared</p>
+                <p id="fixedCleared" class="text-sm font-extrabold text-white">0</p>
+              </div>
+            </div>
+          </div>
+          <canvas id="fixedCanvas" width="480" height="330"></canvas>
+        </div>
+
+        <!-- Rawaan AI Adaptive -->
+        <div class="rounded-2xl border border-emerald-500/40 bg-slate-900/80 p-3.5 sm:p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-emerald-400 sm:text-base">Rawaan AI Edge-Compute</h3>
+              <p class="text-[11px] text-emerald-300/80">Density-aware on-pole controller</p>
+            </div>
+            <div class="flex gap-3 text-right">
+              <div>
+                <p class="text-[9px] font-bold uppercase text-slate-500">Queue</p>
+                <p id="aiQueue" class="text-sm font-extrabold text-amber-400">0</p>
+              </div>
+              <div>
+                <p class="text-[9px] font-bold uppercase text-slate-500">Avg Wait</p>
+                <p id="aiWait" class="text-sm font-extrabold text-emerald-400">0.0s</p>
+              </div>
+              <div>
+                <p class="text-[9px] font-bold uppercase text-slate-500">Cleared</p>
+                <p id="aiCleared" class="text-sm font-extrabold text-white">0</p>
+              </div>
+            </div>
+          </div>
+          <canvas id="aiCanvas" width="480" height="330"></canvas>
+        </div>
+      </div>
+
+      <!-- Dual-Ambulance Safety Callout -->
+      <div class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-400">Priority Arbitration Protocol (Dual-Ambulance Fail-Safe)</p>
+          <span class="text-[11px] font-semibold text-emerald-300">Hardware CMU Interlock • Zero Conflicting Greens</span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          If two ambulances approach from perpendicular lanes simultaneously, Rawaan computes ETA to the stop line, clears <strong>Priority 1</strong> first, triggers a mandatory <strong>2-second All-Red Clearance</strong> across all four lanes to empty the box, and immediately switches green to the second ambulance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LIVE PKR BREAK-EVEN & PROFIT CALCULATOR -->
+  <section id="calculator" class="border-b border-slate-800/80 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Live Unit Economics (All in PKR)</p>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Break-Even &amp; Profit Calculator
+        </h2>
+        <p class="mt-2 text-sm text-slate-400">
+          Slide to adjust annual intersections deployed. Break-even is achieved at <strong class="text-amber-300">18 units/year</strong> (PKR 3.36M OPEX ÷ PKR 190k gross profit per unit).
+        </p>
+      </div>
+
+      <div class="mt-8 rounded-2xl border border-emerald-500/30 bg-slate-900/90 p-5 sm:p-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Intersections Deployed per Year</p>
+            <p id="breakEvenBadge" class="mt-1 inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300">
+              Break-Even Threshold Reached (18 Units)
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-700 bg-slate-950 px-5 py-2.5 text-center">
+            <span id="unitsDisplay" class="text-3xl font-black text-emerald-400">18</span>
+            <span class="ml-1 text-xs font-semibold text-slate-400">units / yr</span>
+          </div>
+        </div>
+
+        <input id="unitsSlider" type="range" min="1" max="50" value="18" class="mt-6 w-full" oninput="updateCalc(this.value)" />
+        <div class="mt-1.5 flex justify-between text-[11px] font-semibold text-slate-500">
+          <span>1 unit</span>
+          <span class="text-amber-400">▲ Break-Even: 18</span>
+          <span>50 units</span>
+        </div>
+
+        <!-- Output Cards -->
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Revenue (350k/u)</p>
+            <p id="outRev" class="mt-1 text-sm font-extrabold text-white sm:text-base">PKR 6,300,000</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="text-[10px] font-bold uppercase text-slate-400">COGS (160k/u)</p>
+            <p id="outCogs" class="mt-1 text-sm font-extrabold text-slate-300 sm:text-base">PKR 2,880,000</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Gross Profit (54%)</p>
+            <p id="outGross" class="mt-1 text-sm font-extrabold text-emerald-300 sm:text-base">PKR 3,420,000</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Annual OPEX</p>
+            <p class="mt-1 text-sm font-extrabold text-rose-300 sm:text-base">PKR 3,360,000</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Net Profit (Yr 1)</p>
+            <p id="outNet" class="mt-1 text-sm font-extrabold text-emerald-400 sm:text-base">PKR 60,000</p>
+          </div>
+          <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+            <p class="text-[10px] font-bold uppercase text-amber-300">Recurring SaaS (120k/u)</p>
+            <p id="outSaas" class="mt-1 text-sm font-extrabold text-amber-300 sm:text-base">PKR 2,160,000</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hardware BOM & Pre-Seed Tables -->
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+          <h3 class="text-base font-bold text-white sm:text-lg">Hardware BOM (Regal Chowk / Hall Rd Pricing)</h3>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <tbody class="divide-y divide-slate-800 text-slate-300">
+                <tr><td class="py-2.5">Edge Compute (Raspberry Pi 5 / Jetson Nano Kit)</td><td class="py-2.5 text-right font-semibold text-white">PKR 45,000</td></tr>
+                <tr><td class="py-2.5">4× Outdoor IP Cameras (Dahua 2MP–4MP Night-Vision)</td><td class="py-2.5 text-right font-semibold text-white">PKR 48,000</td></tr>
+                <tr><td class="py-2.5">8-Ch Industrial Relay &amp; IP66 Weatherproof Box</td><td class="py-2.5 text-right font-semibold text-white">PKR 22,000</td></tr>
+                <tr><td class="py-2.5">Mini LiFePO4 Backup Battery &amp; Surge Suppressor</td><td class="py-2.5 text-right font-semibold text-white">PKR 25,000</td></tr>
+                <tr><td class="py-2.5">Field Rigging &amp; Technician Installation</td><td class="py-2.5 text-right font-semibold text-white">PKR 20,000</td></tr>
+              </tbody>
+              <tfoot class="border-t border-slate-700 font-bold text-emerald-400">
+                <tr><td class="pt-3">Total Unit Cost (COGS)</td><td class="pt-3 text-right">PKR 160,000</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+          <h3 class="text-base font-bold text-white sm:text-lg">Pre-Seed Startup Ask (3-Month Runway)</h3>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <tbody class="divide-y divide-slate-800 text-slate-300">
+                <tr><td class="py-2.5">3× Complete Prototype Field Test Kits</td><td class="py-2.5 text-right font-semibold text-white">PKR 500,000</td></tr>
+                <tr><td class="py-2.5">Developer Stipends (2 Eng. × 3 Months)</td><td class="py-2.5 text-right font-semibold text-white">PKR 600,000</td></tr>
+                <tr><td class="py-2.5">Testing Rigs, Tools &amp; Cloud Hosting</td><td class="py-2.5 text-right font-semibold text-white">PKR 350,000</td></tr>
+                <tr><td class="py-2.5">Legal, Pilot Permits &amp; Contingency</td><td class="py-2.5 text-right font-semibold text-white">PKR 150,000</td></tr>
+              </tbody>
+              <tfoot class="border-t border-slate-700 font-bold text-amber-300">
+                <tr><td class="pt-3">Total Pre-Seed Investment</td><td class="pt-3 text-right">PKR 1,600,000</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROBLEM, SOLUTION & DIFFERENTIATION TABLE -->
+  <section id="solution" class="border-b border-slate-800/80 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Problem, Solution &amp; Differentiation</p>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Rs 7.5M KTMC Imports vs. PKR 350,000 Rawaan Retrofit
+        </h2>
+      </div>
+
+      <div class="mt-8 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/80">
+        <table class="w-full min-w-[600px] text-left text-sm">
+          <thead class="border-b border-slate-800 bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400">
+            <tr>
+              <th class="px-5 py-4">Metric</th>
+              <th class="px-5 py-4 text-rose-300">Rs 7.5M KTMC Imported Signals</th>
+              <th class="px-5 py-4 text-emerald-400">PKR 350,000 Rawaan Retrofit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80 text-slate-300">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Cost per Intersection</td>
+              <td class="px-5 py-3.5 text-rose-300">Rs 7,500,000</td>
+              <td class="px-5 py-3.5 font-bold text-emerald-400">PKR 350,000 (95% cheaper)</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Road Excavation</td>
+              <td class="px-5 py-3.5">Yes — digs asphalt for induction loops</td>
+              <td class="px-5 py-3.5 text-emerald-300">None — clamps onto existing poles</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Hardware Stack</td>
+              <td class="px-5 py-3.5">Proprietary foreign controllers</td>
+              <td class="px-5 py-3.5">Raspberry Pi 5 / Jetson Nano, 4× IP cams, IP66 box, LiFePO4 backup</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Internet Dependency</td>
+              <td class="px-5 py-3.5">Often centralized / cloud-reliant</td>
+              <td class="px-5 py-3.5 text-emerald-300">100% offline on-pole edge processing</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Local Traffic AI</td>
+              <td class="px-5 py-3.5">Trained for Western lane discipline</td>
+              <td class="px-5 py-3.5 text-emerald-300">Trained for rickshaws, bikes &amp; Karachi congestion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPLETE 9-BLOCK STRATEGYZER BUSINESS MODEL CANVAS -->
+  <section id="bmc" class="border-b border-slate-800/80 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Strategyzer Framework</p>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Business Model Canvas
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-3 lg:grid-cols-5">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4 lg:row-span-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">1. Key Partners</h3>
+          <ul class="mt-3 space-y-2 text-xs text-slate-300">
+            <li>• DIG Traffic Karachi, KMC &amp; Cantonment Boards</li>
+            <li>• Regal Chowk &amp; Hall Road importers</li>
+            <li>• Cellular providers (M2M IoT SIMs)</li>
+            <li>• University ORIC &amp; incubation testbeds</li>
+            <li>• Certified field rigging electricians</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">2. Key Activities</h3>
+          <ul class="mt-2.5 space-y-1.5 text-xs text-slate-300">
+            <li>• AI vision training (queue estimation)</li>
+            <li>• IP66 weatherproof assembly</li>
+            <li>• Relay &amp; CMU signal interfacing</li>
+            <li>• On-site camera calibration</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/5 p-4 lg:row-span-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">3. Value Propositions</h3>
+          <ul class="mt-3 space-y-2 text-xs text-slate-200">
+            <li>• <strong>Plug-and-play camera retrofit</strong> (no road digging)</li>
+            <li>• <strong>30–45% reduction</strong> in wait times</li>
+            <li>• <strong>95% cost savings</strong> vs Rs 7.5M imports</li>
+            <li>• <strong>Auto-green EVP</strong> for ambulances</li>
+            <li>• Offline edge fault tolerance</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">4. Customer Relationships</h3>
+          <ul class="mt-2.5 space-y-1.5 text-xs text-slate-300">
+            <li>• Dedicated 24/7 SLA contracts</li>
+            <li>• Consultative B2G engineering support</li>
+            <li>• Automated uptime dashboards</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4 lg:row-span-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">5. Customer Segments</h3>
+          <ul class="mt-3 space-y-2 text-xs text-slate-300">
+            <li>• <strong>Tier 1 (Early Adopters):</strong> DHA, Bahria Town, SITE &amp; Korangi Industrial Estates</li>
+            <li>• <strong>Tier 2 (Public):</strong> KMC, DIG Traffic Karachi &amp; Cantonment Boards</li>
+            <li>• <strong>Secondary:</strong> Logistics &amp; ride-hailing fleets</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">6. Key Resources</h3>
+          <ul class="mt-2.5 space-y-1.5 text-xs text-slate-300">
+            <li>• Proprietary CV &amp; EVP code</li>
+            <li>• Local Karachi traffic dataset</li>
+            <li>• Edge boards &amp; IP67 cameras</li>
+            <li>• Embedded &amp; CV engineers</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">7. Channels</h3>
+          <ul class="mt-2.5 space-y-1.5 text-xs text-slate-300">
+            <li>• Direct enterprise sales (DHA / Bahria)</li>
+            <li>• B2G public tendering &amp; RFPs</li>
+            <li>• 30-day live PoC pilot demos</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4 lg:col-span-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-400">8. Cost Structure</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            • <strong>Unit COGS:</strong> PKR 160,000 / intersection (BOM + installation)<br />
+            • <strong>Fixed OPEX:</strong> PKR 280,000 / mo (PKR 3.36M / year)<br />
+            • <strong>Pre-Seed Ask:</strong> PKR 1,600,000 (3-month runway)
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4 lg:col-span-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">9. Revenue Streams</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            • <strong>Hardware CapEx:</strong> PKR 350,000 / intersection (54% gross margin = PKR 190k profit)<br />
+            • <strong>Annual SaaS &amp; SLA:</strong> PKR 120,000 / year per junction (PKR 10k/mo recurring)<br />
+            • <strong>Future API:</strong> Anonymized traffic density data for logistics routing
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VERIFIED RESEARCH CITATIONS & UN SDG BADGES -->
+  <section id="evidence" class="border-b border-slate-800/80 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Verified Research Citations</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Backed by Published Data</h2>
+          <div class="mt-5 space-y-4">
+            <a href="https://tribune.com.pk/story/651045/infrastructure-engineering-being-stuck-in-traffic-is-costing-karachi-687m-a-year" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900/80 p-5 transition hover:border-emerald-500/50">
+              <p class="text-xs font-bold uppercase text-emerald-400">NED University Congestion Cost Study</p>
+              <h3 class="mt-1 text-base font-bold text-white">Over Rs 190 Billion / year ($687M annually)</h3>
+              <p class="mt-1.5 text-xs text-slate-400">Dr. Muhammad Adnan &amp; NED University engineers quantified fuel burn, idle delays, and operating losses across Karachi’s 1,300 km arterial road network. ↗</p>
+            </a>
+
+            <a href="https://propakistani.pk/2025/11/18/karachis-roads-are-getting-smart-traffic-signals/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900/80 p-5 transition hover:border-amber-500/50">
+              <p class="text-xs font-bold uppercase text-amber-400">KTMC / KMC Smart Signal Benchmark</p>
+              <h3 class="mt-1 text-base font-bold text-white">Rs 7.5 Million per unit (400 signals = Rs 3B)</h3>
+              <p class="mt-1.5 text-xs text-slate-400">Official municipal procurement estimate confirming both urgent government demand and the unaffordable cost of imported replacements. ↗</p>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">UN Sustainable Development Goals</p>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Global Impact Alignment</h2>
+          <div class="mt-5 grid grid-cols-2 gap-3.5">
+            <div class="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
+              <span class="rounded bg-rose-500/20 px-2 py-0.5 text-[10px] font-black uppercase text-rose-300">SDG 3</span>
+              <h3 class="mt-2 text-sm font-bold text-white">Good Health &amp; Well-Being</h3>
+              <p class="mt-1 text-xs text-slate-300">Auto-green corridors save lives during the golden hour.</p>
+            </div>
+            <div class="rounded-2xl border border-sky-500/30 bg-sky-500/10 p-4">
+              <span class="rounded bg-sky-500/20 px-2 py-0.5 text-[10px] font-black uppercase text-sky-300">SDG 9</span>
+              <h3 class="mt-2 text-sm font-bold text-white">Industry &amp; Infrastructure</h3>
+              <p class="mt-1 text-xs text-slate-300">Upgrades legacy civic poles with local edge AI.</p>
+            </div>
+            <div class="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4">
+              <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-black uppercase text-amber-300">SDG 11</span>
+              <h3 class="mt-2 text-sm font-bold text-white">Sustainable Cities</h3>
+              <p class="mt-1 text-xs text-slate-300">Cuts urban congestion and roadside air pollution.</p>
+            </div>
+            <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+              <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-black uppercase text-emerald-300">SDG 13</span>
+              <h3 class="mt-2 text-sm font-bold text-white">Climate Action</h3>
+              <p class="mt-1 text-xs text-slate-300">Reduces idle fuel burn and CO₂ emissions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 12-18 MONTH DEVELOPMENT ROADMAP -->
+  <section id="roadmap" class="border-b border-slate-800/80 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Execution Plan</p>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+          12–18 Month Development Roadmap
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <span class="text-xs font-bold text-emerald-400">Months 1–3</span>
+          <h3 class="mt-1 text-lg font-bold text-white">Prototype</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Finalize YOLO/OpenCV queue-estimation model on Karachi traffic footage and validate live simulation.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <span class="text-xs font-bold text-amber-400">Months 4–6</span>
+          <h3 class="mt-1 text-lg font-bold text-white">Pilot</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Deploy a 30-day live hardware trial at a private campus or DHA intersection to prove wait-time cuts.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <span class="text-xs font-bold text-sky-400">Months 7–12</span>
+          <h3 class="mt-1 text-lg font-bold text-white">Refinement</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Upgrade IP66 thermal/monsoon hardening and roll out the centralized SaaS telemetry dashboard.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <span class="text-xs font-bold text-rose-400">Months 13–18</span>
+          <h3 class="mt-1 text-lg font-bold text-white">B2G Scaling</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">Secure commercial municipal contracts with KMC, Cantonment Boards, and DIG Traffic Karachi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <div>
+        <p class="text-sm font-black text-white">RAWAAN <span class="font-medium text-slate-400">— Smart Density-Adaptive Signal Retrofit</span></p>
+        <p class="text-xs text-slate-500">Hurr Hussain &amp; Team Bazaar SZABIST • CSC3111 Entrepreneurship • Mentored by Sir Adeel Karim</p>
+      </div>
+      <button onclick="openPilotModal()" class="rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400">
+        Request Pilot
+      </button>
+    </div>
+  </footer>
+
+  <!-- REQUEST A PILOT MODAL -->
+  <div id="pilotModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Request a 30-Day Pilot</h3>
+        <button onclick="closePilotModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">✕</button>
+      </div>
+      <p class="mt-1 text-xs text-slate-400">Book an on-site intersection evaluation for your campus, housing society, or municipality.</p>
+
+      <form id="pilotForm" onsubmit="handlePilotSubmit(event)" class="mt-5 space-y-3.5">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300">Name &amp; Role</label>
+          <input required type="text" placeholder="e.g., Sir Adeel Karim / Faculty Mentor" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300">Organization / Authority</label>
+          <input required type="text" placeholder="e.g., DHA / Bahria Town / KMC / SZABIST" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300">Target Intersection</label>
+          <input required type="text" placeholder="e.g., Clifton Block 8 / Main Boulevard" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-500" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-emerald-500 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
+          Submit Pilot Request
+        </button>
+      </form>
+
+      <div id="pilotConfirm" class="mt-4 hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-center">
+        <p class="text-sm font-bold text-emerald-400">Request Confirmed!</p>
+        <p class="mt-1 text-xs text-slate-300">Thank you. Our team has logged your pilot request and will follow up within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // Modal Logic
+    function openPilotModal() {
+      const m = document.getElementById('pilotModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('pilotForm').classList.remove('hidden');
+      document.getElementById('pilotConfirm').classList.add('hidden');
+    }
+    function closePilotModal() {
+      const m = document.getElementById('pilotModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function handlePilotSubmit(e) {
+      e.preventDefault();
+      document.getElementById('pilotForm').classList.add('hidden');
+      document.getElementById('pilotConfirm').classList.remove('hidden');
+      setTimeout(closePilotModal, 2400);
+    }
+
+    // Financial Calculator Logic
+    function fmtPKR(n) {
+      return (n < 0 ? '-' : '') + 'PKR ' + Math.abs(Math.round(n)).toLocaleString('en-US');
+    }
+    function updateCalc(units) {
+      units = Number(units);
+      document.getElementById('unitsDisplay').textContent = units;
+      const rev = units * 350000;
+      const cogs = units * 160000;
+      const gross = rev - cogs;
+      const opex = 3360000;
+      const net = gross - opex;
+      const saas = units * 120000;
+
+      document.getElementById('outRev').textContent = fmtPKR(rev);
+      document.getElementById('outCogs').textContent = fmtPKR(cogs);
+      document.getElementById('outGross').textContent = fmtPKR(gross);
+      const netEl = document.getElementById('outNet');
+      netEl.textContent = fmtPKR(net);
+      netEl.className = 'mt-1 text-sm font-extrabold sm:text-base ' + (net >= 0 ? 'text-emerald-400' : 'text-rose-400');
+      document.getElementById('outSaas').textContent = fmtPKR(saas);
+
+      const badge = document.getElementById('breakEvenBadge');
+      if (units < 18) {
+        badge.textContent = `Below Break-Even (${18 - units} more needed)`;
+        badge.className = 'mt-1 inline-block rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-300';
+      } else if (units === 18) {
+        badge.textContent = 'Break-Even Threshold Reached (18 Units)';
+        badge.className = 'mt-1 inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300';
+      } else {
+        badge.textContent = `Profitable (+${units - 18} units above break-even)`;
+        badge.className = 'mt-1 inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300';
+      }
+    }
+
+    // Split-Screen Traffic Simulation
+    const fCanvas = document.getElementById('fixedCanvas');
+    const aCanvas = document.getElementById('aiCanvas');
+    const fCtx = fCanvas.getContext('2d');
+    const aCtx = aCanvas.getContext('2d');
+    const W = 480, H = 330, CX = W / 2, CY = H / 2, ROAD_W = 68;
+
+    let running = true;
+    let simTime = 0;
+
+    function makeWorld(mode) {
+      return {
+        mode,
+        greenDir: 'H',
+        nextDir: 'V',
+        phaseTimer: 0,
+        allRedTimer: 0,
+        evpActive: false,
+        cars: [],
+        cleared: 0,
+        totalWait: 0
+      };
+    }
+
+    let fixedW = makeWorld('fixed');
+    let aiW = makeWorld('ai');
+
+    function spawnCar(w, dir, isAmb = false) {
+      if (w.cars.filter(c => c.dir === dir).length >= 11) return;
+      w.cars.push({
+        dir,
+        isAmb,
+        pos: -28,
+        speed: isAmb ? 2.6 : 1.7 + Math.random() * 0.35,
+        len: isAmb ? 30 : 22,
+        color: isAmb ? '#ffffff' : (dir === 'H' ? '#38bdf8' : '#f59e0b')
+      });
+    }
+
+    function triggerRushHour() {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          spawnCar(fixedW, 'H');
+          spawnCar(aiW, 'H');
+        }, i * 160);
+      }
+    }
+
+    function dispatchAmbulance() {
+      const dir = aiW.greenDir === 'H' ? 'V' : 'H';
+      spawnCar(fixedW, dir, true);
+      spawnCar(aiW, dir, true);
+    }
+
+    function toggleSim() {
+      running = !running;
+      document.getElementById('simPlayBtn').textContent = running ? 'Pause' : 'Resume';
+    }
+
+    function resetSim() {
+      fixedW = makeWorld('fixed');
+      aiW = makeWorld('ai');
+      simTime = 0;
+    }
+
+    function switchWithAllRed(w, targetDir) {
+      if (w.greenDir === targetDir || w.greenDir === 'ALL_RED') return;
+      w.greenDir = 'ALL_RED';
+      w.nextDir = targetDir;
+      w.allRedTimer = 2.0; // Mandatory 2-second All-Red clearance
+    }
+
+    function stepWorld(w, dt) {
+      w.phaseTimer += dt;
+
+      if (w.mode === 'fixed') {
+        if (w.phaseTimer > 7.0) {
+          w.greenDir = w.greenDir === 'H' ? 'V' : 'H';
+          w.phaseTimer = 0;
+        }
+      } else {
+        if (w.greenDir === 'ALL_RED') {
+          w.allRedTimer -= dt;
+          if (w.allRedTimer <= 0) {
+            w.greenDir = w.nextDir;
+            w.phaseTimer = 0;
+          }
+        } else {
+          const hAmb = w.cars.find(c => c.dir === 'H' && c.isAmb && c.pos < CX + 15);
+          const vAmb = w.cars.find(c => c.dir === 'V' && c.isAmb && c.pos < CY + 15);
+
+          if (hAmb && !vAmb) {
+            w.evpActive = true;
+            if (w.greenDir !== 'H') switchWithAllRed(w, 'H');
+          } else if (vAmb && !hAmb) {
+            w.evpActive = true;
+            if (w.greenDir !== 'V') switchWithAllRed(w, 'V');
+          } else if (hAmb && vAmb) {
+            w.evpActive = true;
+            const hDist = (CX - ROAD_W / 2) - hAmb.pos;
+            const vDist = (CY - ROAD_W / 2) - vAmb.pos;
+            const priorityDir = hDist <= vDist ? 'H' : 'V';
+            if (w.greenDir !== priorityDir) switchWithAllRed(w, priorityDir);
+          } else {
+            w.evpActive = false;
+            const hQ = w.cars.filter(c => c.dir === 'H' && c.pos < CX - ROAD_W / 2 - 4).length;
+            const vQ = w.cars.filter(c => c.dir === 'V' && c.pos < CY - ROAD_W / 2 - 4).length;
+            if (w.phaseTimer > 1.8) {
+              if (w.greenDir === 'H' && vQ > hQ + 1) switchWithAllRed(w, 'V');
+              else if (w.greenDir === 'V' && hQ > vQ + 1) switchWithAllRed(w, 'H');
+              else if (w.phaseTimer > 6.0 && (hQ > 0 || vQ > 0)) {
+                if (w.greenDir === 'H' && vQ > 0) switchWithAllRed(w, 'V');
+                else if (w.greenDir === 'V' && hQ > 0) switchWithAllRed(w, 'H');
+              }
+            }
+          }
+        }
+      }
+
+      ['H', 'V'].forEach(dir => {
+        const stopLine = (dir === 'H' ? CX : CY) - ROAD_W / 2 - 8;
+        const lane = w.cars.filter(c => c.dir === dir).sort((a, b) => b.pos - a.pos);
+
+        lane.forEach((car, i) => {
+          let blocked = false;
+          if (w.greenDir !== dir && car.pos < stopLine && car.pos + car.len >= stopLine - 10) {
+            blocked = true;
+          }
+          if (i > 0 && car.pos + car.len + 10 >= lane[i - 1].pos) {
+            blocked = true;
+          }
+          if (!blocked) {
+            car.pos += car.speed;
+          } else {
+            w.totalWait += dt;
+          }
+        });
+      });
+
+      const before = w.cars.length;
+      w.cars = w.cars.filter(c => (c.dir === 'H' ? c.pos < W + 40 : c.pos < H + 40));
+      w.cleared += (before - w.cars.length);
+    }
+
+    function drawWorld(ctx, w) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, CY - ROAD_W / 2, W, ROAD_W);
+      ctx.fillRect(CX - ROAD_W / 2, 0, ROAD_W, H);
+
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 10]);
+      ctx.beginPath();
+      ctx.moveTo(0, CY); ctx.lineTo(W, CY);
+      ctx.moveTo(CX, 0); ctx.lineTo(CX, H);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#162032';
+      ctx.fillRect(CX - ROAD_W / 2, CY - ROAD_W / 2, ROAD_W, ROAD_W);
+
+      ctx.fillStyle = w.greenDir === 'H' ? '#10b981' : '#ef4444';
+      ctx.beginPath();
+      ctx.arc(CX - ROAD_W / 2 - 12, CY + ROAD_W / 2 + 12, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = w.greenDir === 'V' ? '#10b981' : '#ef4444';
+      ctx.beginPath();
+      ctx.arc(CX + ROAD_W / 2 + 12, CY - ROAD_W / 2 - 12, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      w.cars.forEach(c => {
+        ctx.fillStyle = c.color;
+        if (c.dir === 'H') {
+          ctx.fillRect(c.pos, CY + 6, c.len, 14);
+          if (c.isAmb) {
+            ctx.fillStyle = Math.floor(simTime * 10) % 2 === 0 ? '#ef4444' : '#3b82f6';
+            ctx.fillRect(c.pos + 9, CY + 8, 10, 10);
+          }
+        } else {
+          ctx.fillRect(CX - 20, c.pos, 14, c.len);
+          if (c.isAmb) {
+            ctx.fillStyle = Math.floor(simTime * 10) % 2 === 0 ? '#ef4444' : '#3b82f6';
+            ctx.fillRect(CX - 18, c.pos + 9, 10, 10);
+          }
+        }
+      });
+
+      if (w.greenDir === 'ALL_RED') {
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.92)';
+        ctx.fillRect(10, 10, 210, 26);
+        ctx.fillStyle = '#090e1a';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText(`ALL-RED CLEARANCE: ${Math.max(0, w.allRedTimer).toFixed(1)}s`, 18, 27);
+      } else if (w.evpActive) {
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.92)';
+        ctx.fillRect(10, 10, 210, 26);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText('EVP ACTIVE: AUTO-GREEN', 18, 27);
+      }
+    }
+
+    let lastSpawn = 0;
+    function loop() {
+      if (running) {
+        const dt = 0.016;
+        simTime += dt;
+        if (simTime - lastSpawn > 1.15) {
+          lastSpawn = simTime;
+          if (Math.random() < 0.78) { spawnCar(fixedW, 'H'); spawnCar(aiW, 'H'); }
+          if (Math.random() < 0.30) { spawnCar(fixedW, 'V'); spawnCar(aiW, 'V'); }
+        }
+        stepWorld(fixedW, dt);
+        stepWorld(aiW, dt);
+
+        const fQ = fixedW.cars.filter(c => (c.dir === 'H' ? c.pos < CX - ROAD_W / 2 : c.pos < CY - ROAD_W / 2)).length;
+        const aQ = aiW.cars.filter(c => (c.dir === 'H' ? c.pos < CX - ROAD_W / 2 : c.pos < CY - ROAD_W / 2)).length;
+        document.getElementById('fixedQueue').textContent = fQ;
+        document.getElementById('aiQueue').textContent = aQ;
+        document.getElementById('fixedCleared').textContent = fixedW.cleared;
+        document.getElementById('aiCleared').textContent = aiW.cleared;
+        document.getElementById('fixedWait').textContent = (fixedW.totalWait / Math.max(fixedW.cleared, 1)).toFixed(1) + 's';
+        document.getElementById('aiWait').textContent = (aiW.totalWait / Math.max(aiW.cleared, 1)).toFixed(1) + 's';
+      }
+      drawWorld(fCtx, fixedW);
+      drawWorld(aCtx, aiW);
+      requestAnimationFrame(loop);
+    }
+
+    window.onload = function () {
+      updateCalc(18);
+      loop();
+    };
+  </script>
+</body>
+</html>
